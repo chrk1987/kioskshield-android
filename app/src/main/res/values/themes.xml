@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme — DayNight so AppCompatDelegate.setDefaultNightMode() works -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:statusBarColor">@color/colorPrimaryDark</item>
+        <item name="android:windowBackground">@color/background</item>
+        <!-- Material text fields use accent color for focus -->
+        <item name="colorControlActivated">@color/colorAccent</item>
+    </style>
+
+    <!-- Dark overlay applied to Toolbar — makes title + overflow icon white -->
+    <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="actionOverflowButtonStyle">@style/TransparentOverflowButton</item>
+    </style>
+
+    <!-- Removes Samsung One UI's white container box from the three-dot overflow button -->
+    <style name="TransparentOverflowButton" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- Popup menu spawned by the overflow button stays light -->
+    <style name="ToolbarPopup" parent="ThemeOverlay.AppCompat.Light" />
+
+    <!-- Manage / admin screens inherit the base theme -->
+    <style name="AppTheme.ManageVideos" parent="AppTheme" />
+
+    <!-- Player screen — black window background, no action bar -->
+    <style name="AppTheme.NoActionBar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowBackground">@color/playerBackground</item>
+    </style>
+
+    <!-- Blocked content admin screen -->
+    <style name="AppTheme.BlockedContent" parent="AppTheme" />
+
+    <!-- Screensaver — full-screen black, AppCompat-compatible -->
+    <style name="AppTheme.Screensaver" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+</resources>

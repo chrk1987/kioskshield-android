@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary palette stays the same in dark mode -->
+    <color name="colorPrimary">#1565C0</color>
+    <color name="colorPrimaryDark">#003c8f</color>
+    <color name="colorPrimaryLight">#1976D2</color>
+    <color name="colorAccent">#00ACC1</color>
+    <color name="colorError">#EF5350</color>
+
+    <!-- Dark backgrounds — Material dark surface spec -->
+    <color name="background">#121212</color>
+    <color name="cardBackground">#1E1E1E</color>
+    <color name="inputCardBackground">#1E1E1E</color>
+    <color name="sectionHeaderBg">#0D1B5E</color>
+    <color name="playerBackground">#000000</color>
+    <color name="thumbnailBackground">#1565C0</color>
+    <color name="errorBackground">#4A0000</color>
+
+    <!-- Text on dark surfaces -->
+    <color name="textPrimary">#E0E0E0</color>
+    <color name="textSecondary">#9E9E9E</color>
+    <color name="textHint">#616161</color>
+    <color name="textOnPrimary">#FFFFFF</color>
+
+    <!-- Divider on dark surface -->
+    <color name="divider">#2E2E2E</color>
+
+    <!-- Category badge colors — unchanged, vivid on dark bg -->
+    <color name="categoryEducation">#1976D2</color>
+    <color name="categorySports">#388E3C</color>
+    <color name="categoryNews">#F57C00</color>
+    <color name="categoryRecommended">#7B1FA2</color>
+    <color name="categoryOther">#455A64</color>
+
+    <!-- Filter chips for dark bg -->
+    <color name="chipSelected">#FFFFFF</color>
+    <color name="chipUnselected">#90CAF9</color>
+    <color name="chipSelectedBg">#00ACC1</color>
+    <color name="chipUnselectedBg">#1A237E</color>
+
+    <!-- Channel filter chips -->
+    <color name="channelChipBg">#1E1E1E</color>
+    <color name="channelChipBgSelected">#1565C0</color>
+    <color name="channelChipText">#90CAF9</color>
+    <color name="channelChipTextSelected">#FFFFFF</color>
+
+    <!-- Player feature state tints -->
+    <color name="dataSaverActive">#00ACC1</color>
+    <color name="autoPlayActive">#388E3C</color>
+    <color name="lockedTint">#EF5350</color>
+
+    <!-- Source badges -->
+    <color name="channelBadge">#1565C0</color>
+    <color name="blockedBadge">#C62828</color>
+
+    <!-- Block type badges -->
+    <color name="badgeVideo">#C62828</color>
+    <color name="badgeChannel">#1565C0</color>
+</resources>

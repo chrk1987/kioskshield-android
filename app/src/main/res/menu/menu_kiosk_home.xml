@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/kiosk_action_settings"              android:title="Kiosk Settings"                     app:showAsAction="never" />
+    <item android:id="@+id/kiosk_action_notification_settings" android:title="@string/menu_notification_settings"  app:showAsAction="never" />
+    <item android:id="@+id/kiosk_action_alert_logs"            android:title="@string/menu_alert_logs"             app:showAsAction="never" />
+    <item android:id="@+id/kiosk_action_switch_profile"        android:title="Switch Profile"                      app:showAsAction="never" />
+    <item android:id="@+id/kiosk_action_exit"                  android:title="Exit Kiosk"                         app:showAsAction="never" />
+</menu>

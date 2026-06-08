@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kiosk_root_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Fills the system status-bar height; coloured to match header in code -->
+    <View
+        android:id="@+id/status_bar_spacer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp" />
+
+    <!-- ═══ Header: clock LEFT · app name/device RIGHT · overflow ═══ -->
+    <RelativeLayout
+        android:id="@+id/header_container"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@drawable/toolbar_bg"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <!-- Branding logo — shown before the clock; tap to upload from admin settings -->
+        <ImageView
+            android:id="@+id/iv_header_logo"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:scaleType="fitCenter"
+            android:src="@mipmap/ic_launcher_round"
+            android:contentDescription="Logo" />
+
+        <!-- Clock + date — positioned to the right of the logo -->
+        <LinearLayout
+            android:id="@+id/clock_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/iv_header_logo"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="8dp"
+            android:orientation="vertical">
+
+            <TextClock
+                android:id="@+id/tv_clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="hh:mm a"
+                android:format24Hour="HH:mm"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:includeFontPadding="false" />
+
+            <TextClock
+                android:id="@+id/tv_date_widget"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="EEE, d MMM"
+                android:format24Hour="EEE, d MMM"
+                android:textSize="10sp"
+                android:textColor="#AAFFFFFF" />
+
+        </LinearLayout>
+
+        <!-- App name + device subtitle, right-aligned between clock and overflow -->
+        <LinearLayout
+            android:id="@+id/title_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/clock_group"
+            android:layout_toStartOf="@id/btn_overflow"
+            android:layout_centerVertical="true"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:paddingStart="8dp">
+
+            <TextView
+                android:id="@+id/tv_app_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="end"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tv_app_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_subtitle"
+                android:textColor="#AAFFFFFF"
+                android:textSize="12sp"
+                android:gravity="end"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_overflow"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Admin menu"
+            android:src="@drawable/ic_more_vert"
+            android:tint="@android:color/white" />
+
+    </RelativeLayout>
+
+    <!-- ═══ Compact single-row status chips ═══ -->
+    <LinearLayout
+        android:id="@+id/widget_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimaryDark"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:gravity="center_vertical"
+        android:elevation="2dp">
+
+        <!-- Battery chip -->
+        <LinearLayout
+            android:id="@+id/widget_battery_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/widget_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/iv_battery_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_battery_widget"
+                android:tint="@android:color/white"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="Battery" />
+
+            <TextView
+                android:id="@+id/tv_battery_pct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--%"
+                android:textSize="10sp"
+                android:textColor="@android:color/white"
+                android:maxLines="1" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <!-- WiFi chip -->
+        <LinearLayout
+            android:id="@+id/widget_wifi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/widget_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_wifi_widget"
+                android:tint="@android:color/white"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="WiFi" />
+
+            <TextView
+                android:id="@+id/tv_wifi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WiFi"
+                android:textSize="10sp"
+                android:textColor="@android:color/white"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <!-- Connectivity status dot: green=WiFi, blue=Mobile, red=Offline -->
+            <View
+                android:id="@+id/v_wifi_dot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginStart="4dp"
+                android:layout_gravity="center_vertical" />
+
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <!-- Volume chip -->
+        <LinearLayout
+            android:id="@+id/widget_volume"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/widget_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_volume_up"
+                android:tint="@android:color/white"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="Volume" />
+
+            <TextView
+                android:id="@+id/tv_volume"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--"
+                android:textSize="10sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <!-- Brightness chip -->
+        <LinearLayout
+            android:id="@+id/widget_brightness"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/widget_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_brightness_increase"
+                android:tint="@android:color/white"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="Brightness" />
+
+            <TextView
+                android:id="@+id/tv_brightness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--%"
+                android:textSize="10sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
+
+        <!-- Device Health chip — icon + status word; tap opens full dialog -->
+        <LinearLayout
+            android:id="@+id/widget_device_health"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:background="@drawable/widget_card_bg"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/iv_health_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:src="@drawable/ic_health_shield"
+                android:tint="@android:color/white"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="Device Health" />
+
+            <TextView
+                android:id="@+id/tv_device_health_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--"
+                android:textSize="10sp"
+                android:textColor="@android:color/white"
+                android:maxLines="1" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Section label -->
+    <TextView
+        android:id="@+id/tv_section_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/kiosk_apps_section"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:textColor="@color/textSecondary"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp"
+        android:letterSpacing="0.08"
+        android:background="@color/sectionHeaderBg" />
+
+    <!-- App tiles — scrollable grid built by KioskHomeActivity.refreshTiles() -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:id="@+id/tiles_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="16dp" />
+
+    </ScrollView>
+
+    <!-- ═══ Footer: weather · AQI · city · IP · version · pin · restart ═══ -->
+    <LinearLayout
+        android:id="@+id/footer_bar"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:background="@color/colorPrimaryDark"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="6dp"
+        android:elevation="2dp">
+
+        <!-- Weather: icon + temperature -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:id="@+id/iv_footer_weather"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:src="@drawable/ic_footer_weather"
+                android:tint="#AAFFFFFF"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"/>
+            <TextView
+                android:id="@+id/tv_footer_temp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--°"
+                android:textSize="9sp"
+                android:textColor="#AAFFFFFF"
+                android:maxLines="1"/>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="14dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- AQI: label + icon + value -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <TextView
+                android:id="@+id/tv_footer_aqi_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AQI"
+                android:textSize="9sp"
+                android:textColor="#AAFFFFFF"
+                android:layout_marginEnd="3dp"
+                android:maxLines="1"/>
+            <ImageView
+                android:id="@+id/iv_footer_aqi"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
+                android:src="@drawable/ic_footer_aqi"
+                android:tint="#AAFFFFFF"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"/>
+            <TextView
+                android:id="@+id/tv_footer_aqi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--"
+                android:textSize="9sp"
+                android:textColor="#AAFFFFFF"
+                android:maxLines="1"/>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="14dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- City name -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.4"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <ImageView
+                android:id="@+id/iv_footer_location"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:src="@drawable/ic_footer_location"
+                android:tint="#AAFFFFFF"
+                android:layout_marginEnd="3dp"
+                android:contentDescription="@null"/>
+            <TextView
+                android:id="@+id/tv_footer_city"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="--"
+                android:textSize="9sp"
+                android:textColor="#AAFFFFFF"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+        </LinearLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="14dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- IP address -->
+        <TextView
+            android:id="@+id/tv_footer_ip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2.4"
+            android:text="---"
+            android:textSize="9sp"
+            android:textColor="#AAFFFFFF"
+            android:gravity="center"
+            android:maxLines="1"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="14dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- App version -->
+        <TextView
+            android:id="@+id/tv_footer_version"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.8"
+            android:text="v2.0"
+            android:textSize="9sp"
+            android:textColor="#AAFFFFFF"
+            android:gravity="center"
+            android:maxLines="1"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="14dp"
+            android:background="#33FFFFFF"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"/>
+
+        <!-- User PIN lock -->
+        <ImageView
+            android:id="@+id/iv_footer_pin"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_key"
+            android:tint="#AAFFFFFF"
+            android:scaleType="centerInside"
+            android:padding="5dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Access PIN"/>
+
+        <!-- Device restart -->
+        <ImageView
+            android:id="@+id/iv_footer_restart"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_restart"
+            android:tint="#AAFFFFFF"
+            android:scaleType="centerInside"
+            android:padding="5dp"
+            android:layout_marginStart="2dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Restart device"/>
+
+    </LinearLayout>
+
+    <!-- Fills the system nav-bar height; coloured to match footer in code -->
+    <View
+        android:id="@+id/nav_bar_spacer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp" />
+
+</LinearLayout>

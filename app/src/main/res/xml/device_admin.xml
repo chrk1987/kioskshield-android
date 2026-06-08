@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Device Admin policy declaration.
+
+  Required capabilities for kiosk/MDM mode:
+    USES_POLICY_FORCE_LOCK     — allows remotely locking the device
+    USES_ENCRYPTED_STORAGE     — enforces storage encryption requirement
+
+  To activate as Device Owner (development / sideloaded deployment):
+    adb shell dpm set-device-owner \
+        com.android.kiosk/.security.EduDeviceAdminReceiver
+
+  Production deployment: use an EMM platform (Google Workspace EMM,
+  Microsoft Intune, VMware Workspace ONE) with zero-touch enrollment.
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <force-lock />
+        <encrypted-storage />
+    </uses-policies>
+</device-admin>

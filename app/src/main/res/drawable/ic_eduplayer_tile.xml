@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EduPlayer tile icon: TV screen with play triangle -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- Screen frame (white, slightly transparent fill to show depth) -->
+    <path android:fillColor="#FFFFFF"
+          android:fillAlpha="0.25"
+          android:pathData="M4,6 L36,6 Q38,6 38,8 L38,28 Q38,30 36,30 L4,30 Q2,30 2,28 L2,8 Q2,6 4,6 Z"/>
+
+    <!-- Screen border (white stroke effect via slightly inset solid rect) -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M4,6 L36,6 Q38,6 38,8 L38,28 Q38,30 36,30 L4,30 Q2,30 2,28 L2,8 Q2,6 4,6 Z
+                             M5,7 L35,7 Q37,7 37,9 L37,27 Q37,29 35,29 L5,29 Q3,29 3,27 L3,9 Q3,7 5,7 Z"
+          android:fillType="evenOdd"/>
+
+    <!-- Stand neck -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M18,30 L22,30 L22,34 L18,34 Z"/>
+
+    <!-- Stand base -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M13,34 L27,34 Q28,34 28,35 L28,36 Q28,36 27,36 L13,36 Q12,36 12,35 L12,34 Z"/>
+
+    <!-- Play triangle (centered in screen area, y=6–30 center y=18) -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M15,12 L30,18 L15,25 Z"/>
+
+</vector>

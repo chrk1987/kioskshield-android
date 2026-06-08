@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ss_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:keepScreenOn="true">
+
+    <!--
+        Drifting content block — translationX/Y are animated by ScreensaverActivity
+        to slowly move around the screen and prevent OLED burn-in.
+        layout_gravity="top|start" is the drift origin point (0,0).
+    -->
+    <LinearLayout
+        android:id="@+id/ss_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Large digital clock — hour:minute -->
+        <TextClock
+            android:id="@+id/tv_ss_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="hh:mm"
+            android:format24Hour="HH:mm"
+            android:textSize="80sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-light"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.02" />
+
+        <!-- AM / PM label — hidden automatically in 24h mode by ScreensaverActivity -->
+        <TextClock
+            android:id="@+id/tv_ss_ampm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="a"
+            android:format24Hour=""
+            android:textSize="18sp"
+            android:textColor="#88FFFFFF"
+            android:layout_gravity="end"
+            android:layout_marginTop="2dp" />
+
+        <!-- Date: Wednesday, June 7 -->
+        <TextClock
+            android:id="@+id/tv_ss_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEEE, MMMM d"
+            android:format24Hour="EEEE, MMMM d"
+            android:textSize="17sp"
+            android:textColor="#66FFFFFF"
+            android:layout_marginTop="12dp"
+            android:layout_gravity="center" />
+
+        <!-- Thin separator line -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="1dp"
+            android:background="#22FFFFFF"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"
+            android:layout_gravity="center" />
+
+        <!-- Device / kiosk name -->
+        <TextView
+            android:id="@+id/tv_ss_device"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#44FFFFFF"
+            android:layout_gravity="center"
+            android:letterSpacing="0.08" />
+
+        <!-- Custom message — visibility set in code; only shown for style 1 -->
+        <TextView
+            android:id="@+id/tv_ss_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:textColor="#99FFFFFF"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Wake hint — very faint at bottom, pulses gently -->
+    <TextView
+        android:id="@+id/tv_ss_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="48dp"
+        android:text="Tap anywhere to wake"
+        android:textSize="11sp"
+        android:textColor="#2AFFFFFF"
+        android:letterSpacing="0.06" />
+
+</FrameLayout>

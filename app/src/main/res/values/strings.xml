@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App identity -->
+    <string name="app_name">Kiosk</string>
+    <string name="app_subtitle">Managed Device Platform</string>
+
+    <!-- EduPlayer module -->
+    <string name="eduplayer_title">EduPlayer</string>
+    <string name="eduplayer_subtitle">Restricted YouTube Player</string>
+    <string name="eduplayer_desc">Educational Video Player</string>
+    <string name="kiosk_apps_section">APPS</string>
+
+    <!-- Options menu -->
+    <string name="menu_clear_cache">Clear Cache</string>
+    <string name="menu_edu_advantages">Why EduPlayer?</string>
+    <string name="menu_about">About</string>
+
+    <!-- Why EduPlayer dialog -->
+    <string name="advantages_title">Why EduPlayer?</string>
+    <string name="advantages_content"><![CDATA[
+<b>EduPlayer vs YouTube</b><br>
+<small>Designed for focused, distraction-free learning</small><br><br>
+
+<b>🚫 Distractions Removed</b><br>
+&#8226; <b>No Advertisements</b> — YouTube interrupts lessons with ads. EduPlayer has zero ads.<br>
+&#8226; <b>No Recommendations</b> — No algorithm pushing unrelated videos; only approved content is shown.<br>
+&#8226; <b>No Search</b> — Students cannot search for off-topic or inappropriate content.<br>
+&#8226; <b>No YouTube Shorts</b> — Addictive short-form content is completely blocked.<br>
+&#8226; <b>No Comments</b> — No inappropriate or distracting comment sections.<br>
+&#8226; <b>No Channel Browsing</b> — Students cannot navigate to other channels or unrelated videos.<br><br>
+
+<b>🎓 Educational Controls</b><br>
+&#8226; <b>Curated Content Only</b> — Only videos pre-approved by teachers or parents are accessible.<br>
+&#8226; <b>Admin PIN Protection</b> — All settings are locked; students cannot make changes.<br>
+&#8226; <b>Kiosk / Lock Mode</b> — Locks the screen so students cannot exit during a session.<br>
+&#8226; <b>Sequential Autoplay</b> — Videos play in curated order automatically, keeping lessons on track.<br><br>
+
+<b>⚡ Technical Advantages</b><br>
+&#8226; <b>No Account Needed</b> — No Google sign-in; no personal data collected from students.<br>
+&#8226; <b>Data Saver Mode</b> — Reduces video quality to conserve data in low-bandwidth environments.<br>
+&#8226; <b>Offline Playback</b> — Videos can be downloaded and played without an internet connection.<br>
+&#8226; <b>No External Links</b> — All navigation outside approved content is blocked at the network level.
+    ]]></string>
+
+    <!-- About dialog -->
+    <string name="about_title">About EduPlayer</string>
+    <string name="about_message">EduPlayer is a managed device platform that locks down Android devices for focused use.\n\nThe built-in player plays approved educational YouTube videos in a restricted environment. All navigation to YouTube pages, search, channels, Shorts, playlists, and feeds is blocked.\n\nVersion 2.0</string>
+
+    <!-- Cache cleared confirmation -->
+    <string name="cache_cleared">Cache cleared</string>
+
+    <!-- Blocked navigation toasts -->
+    <string name="blocked_generic">Access Restricted: Only approved educational content allowed</string>
+    <string name="blocked_shorts">Access Restricted: YouTube Shorts are not available</string>
+    <string name="blocked_search">Access Restricted: Search is not available</string>
+    <string name="blocked_channel">Access Restricted: Channel pages are not available</string>
+    <string name="blocked_feed">Access Restricted: YouTube feeds are not available</string>
+    <string name="blocked_playlist">Access Restricted: Playlists are not available</string>
+
+    <!-- Manage Videos screen -->
+    <string name="menu_manage_videos">Manage Videos</string>
+    <string name="menu_bulk_import">Bulk Import</string>
+    <string name="manage_videos_title">Manage Videos</string>
+    <string name="hint_video_url">YouTube URL or Video ID</string>
+    <string name="hint_video_title">Video Title (optional)</string>
+    <string name="hint_video_category">Category</string>
+    <string name="btn_add_video">Add Video</string>
+    <string name="added_videos_header">Added Videos</string>
+    <string name="no_videos_added">No videos added yet.\nPaste a YouTube URL or enter a video ID above.</string>
+    <string name="video_added">Video added to the allowed list</string>
+    <string name="video_removed">Video removed</string>
+    <string name="error_invalid_video_url">Could not extract a valid video ID from that input</string>
+    <string name="error_duplicate_video">This video is already in the list</string>
+    <string name="error_empty_input">Please enter a YouTube URL or video ID</string>
+
+    <!-- Bulk import -->
+    <string name="bulk_import_title">Bulk Import Videos</string>
+    <string name="bulk_import_hint">Paste YouTube URLs or video IDs, one per line</string>
+    <string name="bulk_import_confirm">Import</string>
+    <string name="bulk_import_result">Imported %1$d video(s). %2$d duplicate(s) skipped, %3$d invalid.</string>
+    <string name="bulk_import_nothing">No valid video IDs found in the input</string>
+
+    <!-- Error messages shown in the player error view -->
+    <string name="error_no_internet">No internet connection.\nPlease check your network and try again.</string>
+    <string name="error_timeout">Connection timed out.\nPlease check your network and try again.</string>
+    <string name="error_video_load_failed">Unable to load this video.\nIt may be private or unavailable.</string>
+    <string name="error_invalid_url">Invalid video link.\nPlease select another video from the list.</string>
+    <string name="error_blocked_content">This content is restricted.\nPlease select an approved video from the list.</string>
+    <string name="error_ssl">Secure connection failed.\nPlease try again later.</string>
+
+    <!-- Player data saver -->
+    <string name="data_saver_on">Data Saver ON</string>
+    <string name="data_saver_off">Data Saver OFF</string>
+
+    <!-- Category names -->
+    <string name="category_all">All</string>
+    <string name="category_education">Education</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_news">News</string>
+    <string name="category_recommended">Recommended</string>
+    <string name="category_other">Other</string>
+    <string name="category_channels">Channels</string>
+
+    <!-- Manage Channels screen -->
+    <string name="menu_manage_channels">Manage Channels</string>
+    <string name="manage_channels_title">Whitelisted Channels</string>
+    <string name="hint_channel_input">Channel URL or ID (youtube.com/channel/… or @handle)</string>
+    <string name="channel_input_info">Accepts: youtube.com/channel/UC…, youtube.com/@handle, or a bare 24-char channel ID starting with UC</string>
+    <string name="btn_add_channel">Add Channel</string>
+    <string name="channel_resolving">Checking…</string>
+    <string name="channel_added">Added "%1$s" (%2$d videos loaded)</string>
+    <string name="channel_removed">Channel removed</string>
+    <string name="channel_refreshed">"%1$s" updated: %2$d videos</string>
+    <string name="channel_refresh_failed">Could not refresh. Check your internet connection.</string>
+    <string name="channel_not_fetched">Not yet fetched — tap refresh</string>
+    <string name="no_channels_added">No channels whitelisted yet.\nPaste a YouTube channel URL or ID above.</string>
+    <string name="added_channels_header">Whitelisted Channels</string>
+    <string name="error_channel_empty">Please enter a channel URL or ID</string>
+    <string name="error_channel_invalid">Could not parse a valid YouTube channel from that input</string>
+    <string name="error_channel_not_found">Channel not found. Check the URL/ID and try again.</string>
+    <string name="error_channel_duplicate">This channel is already whitelisted</string>
+    <string name="channel_fetching_videos">Fetching videos…</string>
+    <string name="channel_fetching_page">Fetching page %1$d… (%2$d videos so far)</string>
+
+    <!-- Download shortcut (legacy) -->
+    <string name="download_saved">Saved "%1$s" to Downloads</string>
+    <string name="download_failed">Could not save to Downloads</string>
+
+    <!-- MP4 download -->
+    <string name="download_fetching_formats">Fetching available qualities…</string>
+    <string name="download_unavailable_title">Download Unavailable</string>
+    <string name="download_unavailable_msg">This video cannot be downloaded. The content owner or YouTube has restricted offline access for this video.</string>
+    <string name="download_select_quality">Select Quality</string>
+    <string name="download_btn">Download</string>
+    <string name="download_started">Downloading %1$s… Check your notifications for progress.</string>
+    <string name="offline_playing">Playing offline copy</string>
+
+    <!-- Search -->
+    <string name="hint_search_videos">Search videos…</string>
+
+    <!-- Blocked content screen -->
+    <string name="blocked_content_title">Blocked Content</string>
+    <string name="block_hint_info">Block a specific video or channel. Paste a YouTube URL, bare video ID (11 chars), or channel URL below. Blocked items are hidden from the video list.</string>
+    <string name="hint_block_input">YouTube URL, video ID, or channel URL</string>
+    <string name="btn_add_block">Block</string>
+    <string name="blocked_items_header">BLOCKED ITEMS</string>
+    <string name="block_added">Item blocked</string>
+    <string name="block_removed">Block removed</string>
+    <string name="error_block_empty">Please enter a URL or ID to block</string>
+    <string name="error_block_invalid">Could not parse a valid video or channel from that input</string>
+    <string name="error_block_duplicate">This item is already blocked</string>
+    <string name="menu_blocked_content">Blocked Content</string>
+    <string name="no_blocked_items">Nothing blocked yet.\nPaste a YouTube URL, video ID, or channel above.</string>
+
+    <!-- Player navigation controls -->
+    <string name="next_video">Next video</string>
+    <string name="prev_video">Previous video</string>
+    <string name="autoplay_on">Autoplay ON</string>
+    <string name="autoplay_off">Autoplay OFF</string>
+    <string name="player_locked">Screen locked — press lock to unlock</string>
+    <string name="unlock_hint">Enter PIN to unlock</string>
+
+    <!-- Admin PIN -->
+    <string name="pin_title">Admin PIN</string>
+    <string name="pin_enter">Enter 4-digit PIN</string>
+    <string name="pin_wrong">Incorrect PIN</string>
+    <string name="change_pin">Change PIN</string>
+
+    <!-- Channel filter -->
+    <string name="channel_filter_all">All Channels</string>
+    <string name="menu_manage_channels_item">Manage Channels</string>
+
+    <!-- Notification Settings menu -->
+    <string name="menu_notification_settings">Notification Settings</string>
+
+    <!-- Notification Settings screen -->
+    <string name="notif_settings_title">Notification Settings</string>
+    <string name="notif_enable_title">Enable Email Alerts</string>
+    <string name="notif_enable_desc">Send email alerts when EduPlayer events are detected.</string>
+    <string name="notif_logs_enable_title">Enable Alert Logs</string>
+    <string name="notif_logs_enable_desc">Record all detected events in the in-app Alert Logs screen.</string>
+    <string name="notif_section_config">EMAIL CONFIGURATION</string>
+    <string name="notif_section_events">EVENTS TO MONITOR</string>
+    <string name="notif_hint_student_name">Student / Device Name</string>
+    <string name="notif_hint_recipient_email">Recipient Email(s) — separate with commas</string>
+    <string name="notif_hint_from_email">From Email (SendGrid verified sender)</string>
+    <string name="notif_hint_api_key">SendGrid API Key (SG.xxx…)</string>
+    <string name="notif_api_key_hint">Free tier: 100 emails/day. Create a key at sendgrid.com → Settings → API Keys.</string>
+    <string name="notif_bypass_title">App Bypass Detection</string>
+    <string name="notif_bypass_desc">Alert when student switches away from EduPlayer to another app.</string>
+    <string name="notif_grant_usage_access">Grant Usage Access</string>
+    <string name="notif_usage_granted">Usage Access: Granted</string>
+    <string name="notif_usage_not_granted">Usage Access: Not Granted (required for bypass detection)</string>
+    <string name="notif_usage_access_required_title">Usage Access Required</string>
+    <string name="notif_usage_access_required_msg">To detect when the student switches to another app, EduPlayer needs Usage Access permission.\n\nTap Grant to open Settings → Apps → Special App Access → Usage Access, then enable EduPlayer.</string>
+    <string name="notif_grant">Grant</string>
+    <string name="notif_inactive_title">Inactivity Alert</string>
+    <string name="notif_inactive_desc">Alert when EduPlayer has not been used for a set period.</string>
+    <string name="notif_inactive_after">Alert after</string>
+    <string name="notif_hours">hours</string>
+    <string name="notif_pin_fail_title">PIN Failure Alert</string>
+    <string name="notif_pin_fail_desc">Alert after repeated wrong PIN attempts (possible tampering).</string>
+    <string name="notif_pin_fail_after">Alert after</string>
+    <string name="notif_attempts">wrong attempts</string>
+    <string name="notif_test_email">Send Test Email</string>
+    <string name="notif_test_sending">Sending…</string>
+    <string name="notif_test_hint">Sends a test alert to your configured address to verify the API key is working.</string>
+    <string name="notif_test_not_configured">Enable notifications and fill in Email + API Key first.</string>
+    <string name="notif_test_sent">Test email sent to %1$s</string>
+    <string name="notif_test_failed">Failed to send — check your API key and internet connection.</string>
+    <string name="menu_alert_logs">Alert Logs</string>
+    <string name="logs_title">Alert Logs</string>
+    <string name="logs_clear">CLEAR ALL</string>
+    <string name="logs_empty">No alerts recorded yet</string>
+    <string name="accessibility_service_description">Detects and blocks attempts to open EduPlayer\'s App Info screen from the launcher long-press menu.</string>
+    <string name="notif_grant_accessibility">Grant Accessibility Access</string>
+    <string name="notif_accessibility_granted">Accessibility Service: Active</string>
+    <string name="notif_accessibility_not_granted">Accessibility Service: Not Granted (required to block App Info)</string>
+
+    <!-- PIN Management -->
+    <string name="pin_management_section">PIN MANAGEMENT</string>
+    <string name="pin_change_title">Change Admin PIN</string>
+    <string name="pin_change_desc">Update the 4-digit admin PIN used to access settings.</string>
+    <string name="pin_change_btn">Change</string>
+    <string name="pin_changed">PIN updated successfully</string>
+    <string name="pin_too_short">PIN must be at least 4 digits</string>
+    <string name="pin_mismatch">PINs do not match</string>
+    <string name="pin_current">Current PIN</string>
+    <string name="pin_new">New PIN (4+ digits)</string>
+    <string name="pin_confirm">Confirm New PIN</string>
+    <string name="pin_forgot">Forgot PIN?</string>
+    <string name="pin_recovery_title">Recovery PIN</string>
+    <string name="pin_recovery_enter">Enter recovery PIN</string>
+    <string name="pin_recovery_not_set">Recovery PIN not configured — set one in Notification Settings first.</string>
+    <string name="pin_recovery_setup_title">Set Recovery PIN</string>
+    <string name="pin_recovery_setup_desc">Set a backup PIN to use if you forget the main admin PIN. Leave blank to disable recovery.</string>
+    <string name="pin_recovery_hint">Recovery PIN (4+ digits, or blank to disable)</string>
+    <string name="pin_recovery_set">Recovery PIN: Configured</string>
+    <string name="pin_recovery_not_set_status">Recovery PIN: Not set</string>
+    <string name="pin_recovery_set_btn">Set</string>
+    <string name="pin_recovery_saved">Recovery PIN saved</string>
+    <string name="pin_recovery_cleared">Recovery PIN cleared</string>
+
+    <!-- Lock Task (Kiosk) Mode -->
+    <string name="lock_task_stop_title">Exit Kiosk Mode</string>
+    <string name="lock_task_stop_desc">Temporarily exits lock task mode to allow admin device access.</string>
+    <string name="lock_task_stop_btn">Exit</string>
+    <string name="lock_task_stopped">Kiosk mode stopped</string>
+
+    <!-- Device Owner Protection -->
+    <string name="device_owner_section">APP PROTECTION (DEVICE OWNER)</string>
+    <string name="device_owner_protection_title">Prevent Force Stop &amp; Uninstall</string>
+    <string name="device_owner_protection_desc">Blocks students from force-stopping or uninstalling EduPlayer via Settings.</string>
+    <string name="device_owner_status_active">Device Owner: Active</string>
+    <string name="device_owner_status_inactive">Device Owner: Not Activated — run setup command below</string>
+    <string name="device_owner_setup_hint">Run once from a PC with USB debugging enabled (requires no Google accounts on device):</string>
+    <string name="device_owner_adb_cmd">adb shell dpm set-device-owner com.android.kiosk/.security.EduDeviceAdminReceiver</string>
+    <string name="device_owner_not_active_toast">Device Owner not activated — run the ADB setup command first.</string>
+
+</resources>

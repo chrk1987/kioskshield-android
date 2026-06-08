@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <long name="last_active_ms" value="1780574539473" />
+    <boolean name="notify_bypass" value="true" />
+    <string name="student_name">NSK</string>
+    <int name="pin_fail_count" value="0" />
+    <string name="from_email">ramesh.tectoro@gmail.com</string>
+    <string name="sendgrid_api_key"></string>
+    <boolean name="notify_pin_fail" value="false" />
+    <string name="recipient_email">saikrishna.chinagandham@tectoro.com</string>
+    <int name="inactive_threshold_hours" value="1" />
+    <boolean name="enabled" value="true" />
+</map>

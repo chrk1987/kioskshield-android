@@ -1,0 +1,67 @@
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local configuration
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# Kotlin
+.kotlin/
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing
+*.jks
+*.keystore
+*.p12
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Android Studio
+.navigation/
+.cxx/
+
+# Temporary
+tmp/
+temp/
+
+# Screenshots and mockups in project root
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# Backup files
+*.bak
+*.old
+
+# Test reports
+test-output/
+reports/
+
+# Firebase generated
+google-services.json.bak
+
+# VS Code
+.vscode/
+
+# Antigravity IDE
+.antigravity/
+
+# Mac
+.AppleDouble
+.LSOverride

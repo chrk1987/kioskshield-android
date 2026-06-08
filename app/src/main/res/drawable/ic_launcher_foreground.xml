@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kiosk icon: padlock 40dp wide × 40dp tall, centered at (54,54). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shackle: outer (40,54)→top(54,34)→(68,54), inner (48,54)→(54,42)→(60,54)
+         y span 34–74, center=(34+74)/2=54 ✓  x span 34–74, center=54 ✓ -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M40,54 Q40,34 54,34 Q68,34 68,54 L60,54 Q60,42 54,42 Q48,42 48,54 Z"/>
+
+    <!-- Body: x=34–74 (40dp), y=54–74 (20dp), r=6 -->
+    <path android:fillColor="#FFFFFF"
+          android:pathData="M40,54 L68,54 Q74,54 74,60 L74,68 Q74,74 68,74 L40,74 Q34,74 34,68 L34,60 Q34,54 40,54 Z"/>
+
+    <!-- Keyhole circle at (54,62) r=4 -->
+    <path android:fillColor="#1565C0"
+          android:pathData="M50,62 A4,4 0 1,0 58,62 A4,4 0 1,0 50,62 Z"/>
+
+    <!-- Keyhole slot -->
+    <path android:fillColor="#1565C0"
+          android:pathData="M52,65 L56,65 L55,71 L53,71 Z"/>
+
+</vector>

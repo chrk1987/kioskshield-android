@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/player_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/playerBackground">
+
+    <!-- Offline VideoView — shown when a downloaded local file is available -->
+    <VideoView
+        android:id="@+id/video_view_local"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Full-screen WebView for online restricted playback -->
+    <WebView
+        android:id="@+id/web_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Loading indicator -->
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/colorPrimary"
+        android:visibility="visible" />
+
+    <!-- Error message -->
+    <TextView
+        android:id="@+id/tv_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="32dp"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="@color/errorBackground"
+        android:textColor="@color/textPrimary"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <!-- ======================================================
+         TWO FLOATING EDGE PANELS — tap video to show/hide,
+         auto-hides after 3 s.
+
+         LEFT  = brightness  (clears YouTube's left side)
+         RIGHT = volume + utility  (clears YouTube's top title
+                 bar and bottom progress bar by staying on the
+                 right edge, vertically centred)
+         ====================================================== -->
+
+    <!-- LEFT panel: brightness controls -->
+    <LinearLayout
+        android:id="@+id/controls_brightness"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/controls_panel_bg"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/btn_brightness_increase"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Increase brightness"
+            android:src="@drawable/ic_brightness_increase"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_brightness_decrease"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Decrease brightness"
+            android:src="@drawable/ic_brightness_decrease"
+            android:tint="@android:color/white" />
+
+        <View
+            android:layout_width="32dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="#55FFFFFF" />
+
+        <ImageButton
+            android:id="@+id/btn_prev"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/prev_video"
+            android:src="@drawable/ic_skip_previous"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_next"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/next_video"
+            android:src="@drawable/ic_skip_next"
+            android:tint="@android:color/white" />
+
+    </LinearLayout>
+
+    <!-- RIGHT panel: volume (top group) + thin divider + utility (bottom group) -->
+    <LinearLayout
+        android:id="@+id/controls_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/controls_panel_bg"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Volume group -->
+        <ImageButton
+            android:id="@+id/btn_volume_up"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Volume up"
+            android:src="@drawable/ic_volume_up"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_volume_down"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Volume down"
+            android:src="@drawable/ic_volume_down"
+            android:tint="@android:color/white" />
+
+        <!-- Thin divider between groups -->
+        <View
+            android:layout_width="32dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="#55FFFFFF" />
+
+        <!-- Utility group: rotation, fullscreen, data saver -->
+        <ImageButton
+            android:id="@+id/btn_rotation"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Rotate screen"
+            android:src="@drawable/ic_screen_rotation"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_fullscreen"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Toggle fullscreen"
+            android:src="@drawable/ic_fullscreen_exit"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_data_saver"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Toggle data saver"
+            android:src="@drawable/ic_data_saver"
+            android:tint="@android:color/white" />
+
+        <!-- Thin divider -->
+        <View
+            android:layout_width="32dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="#55FFFFFF" />
+
+        <ImageButton
+            android:id="@+id/btn_autoplay"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/autoplay_on"
+            android:src="@drawable/ic_autoplay"
+            android:tint="@android:color/white" />
+
+        <ImageButton
+            android:id="@+id/btn_lock"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/player_locked"
+            android:src="@drawable/ic_lock_open"
+            android:tint="@android:color/white" />
+
+    </LinearLayout>
+
+</FrameLayout>
