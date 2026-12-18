@@ -213,7 +213,8 @@
     <string name="logs_title">Alert Logs</string>
     <string name="logs_clear">CLEAR ALL</string>
     <string name="logs_empty">No alerts recorded yet</string>
-    <string name="accessibility_service_description">Detects and blocks attempts to open EduPlayer\'s App Info screen from the launcher long-press menu.</string>
+    <string name="accessibility_service_description">Detects and blocks attempts to open EduPlayer\'s App Info screen from the launcher long-press menu, and reads the page address in Clock\'s Help &amp; feedback screen to enforce the locally configured URL block.</string>
+    <string name="in_app_url_blocked_toast">This page is blocked by your administrator</string>
     <string name="notif_grant_accessibility">Grant Accessibility Access</string>
     <string name="notif_accessibility_granted">Accessibility Service: Active</string>
     <string name="notif_accessibility_not_granted">Accessibility Service: Not Granted (required to block App Info)</string>

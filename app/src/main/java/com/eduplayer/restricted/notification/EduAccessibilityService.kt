@@ -6,6 +6,8 @@ import android.content.Intent
 import android.provider.Settings
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
+import com.android.kiosk.notification.urlpolicy.InAppUrlBlocker
+import com.android.kiosk.notification.urlpolicy.InAppUrlPolicyStore
 import com.android.kiosk.presentation.kiosk.KioskSettingsPrefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,15 +81,21 @@ class EduAccessibilityService : AccessibilityService() {
     private var lastNavMs = 0L
     private var lastAlertMs = 0L
     private var lastBlockMs = 0L  // independent cooldown for blocked-app enforcement
+    private var inAppUrlBlocker: InAppUrlBlocker? = null
 
     override fun onServiceConnected() {
         prefs = NotificationPrefs(this)
         kioskPrefs = KioskSettingsPrefs(this)
         emailMgr = EmailNotificationManager(this)
+        inAppUrlBlocker = InAppUrlBlocker(this, InAppUrlPolicyStore(this), scope)
         Log.i(TAG, "Accessibility service connected")
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
+        // In-app URL policy (Clock → Help & feedback). Runs first: it needs content-change
+        // events, which the handlers below deliberately ignore.
+        inAppUrlBlocker?.onEvent(event)
+
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
         val cls = event.className?.toString() ?: ""
@@ -193,6 +201,7 @@ class EduAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onDestroy() {
+        inAppUrlBlocker?.release()
         scope.cancel()
         super.onDestroy()
     }

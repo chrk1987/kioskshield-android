@@ -1,0 +1,174 @@
+{
+  "policy_name": "HaloFort Application Content Filtering",
+  "policy_version": "1.0",
+  "enabled": true,
+
+  "applications": [
+    {
+      "app_name": "Google Clock",
+      "package_name": "com.google.android.deskclock",
+      "enabled": true,
+
+      "external_app_launch": {
+        "action": "ALLOW",
+        "allowed_packages": ["com.android.settings"]
+      },
+
+      "url_filtering": {
+        "enabled": true,
+        "default_action": "ALLOW",
+        "rules": [
+          {
+            "rule_id": "CLOCK001",
+            "type": "URL_PATTERN",
+            "value": "https://support.google.com/android/thread/*",
+            "action": "BLOCK"
+          },
+          {
+            "rule_id": "CLOCK002",
+            "type": "EXACT",
+            "value": "https://support.google.com/android/thread/479830019?hl=en",
+            "action": "BLOCK",
+            "enabled": true,
+            "note": "Required URL. Exact match (scheme/host case, :443 and #fragment ignored). Clock Help links to it add a title segment and extra params (…/479830019/december-…?hl=en-US&sjid=…), which CLOCK001 and CLOCK008 cover."
+          },
+          {
+            "rule_id": "CLOCK003",
+            "type": "IGNORE_QUERY",
+            "value": "https://support.google.com/android/thread/479830019/december-android-drop-share-moments-with-tap-to-share-video-maker-and-more",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example: this thread with any query string (?hl=de, ?hl=en&sjid=...)."
+          },
+          {
+            "rule_id": "CLOCK004",
+            "type": "PREFIX",
+            "value": "https://support.google.com/android/thread/479830019",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example: this thread with any title segment and query (prefix ends on a / or ? boundary)."
+          },
+          {
+            "rule_id": "CLOCK005",
+            "type": "WILDCARD",
+            "value": "https://support.google.com/*/thread/*",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example: community threads of any product. Mid-pattern * = one path segment, ** = any depth, final * = everything after."
+          },
+          {
+            "rule_id": "CLOCK006",
+            "type": "DOMAIN",
+            "value": "support.google.com",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example only - WARNING: blocks almost every page of Clock Help. *.host also covers subdomains."
+          },
+          {
+            "rule_id": "CLOCK007",
+            "type": "REGEX",
+            "value": "^https://support\\.google\\.com/[a-z]+/thread/\\d+(/[^?#]*)?(\\?.*)?$",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example: full-match regular expression, max 512 characters."
+          },
+          {
+            "rule_id": "CLOCK008",
+            "type": "TITLE",
+            "value": "December Android Drop: Share moments with tap to share, video maker, and more",
+            "action": "BLOCK",
+            "enabled": true,
+            "note": "Fallback for the required URL: its exact page title, used when the Help WebView exposes no URL and the page was not reached through a link seen earlier."
+          },
+          {
+            "rule_id": "CLOCK009",
+            "type": "TITLE_CONTAINS",
+            "value": "Android Drop",
+            "action": "BLOCK",
+            "enabled": false,
+            "note": "Example fallback: page title contains this text (case-insensitive)."
+          }
+        ]
+      }
+    },
+    {
+      "app_name": "Gmail",
+      "package_name": "com.google.android.gm",
+      "enabled": true,
+
+      "external_app_launch": {
+        "action": "BLOCK",
+        "allowed_packages": ["com.google.android.apps.docs", "com.google.android.dialer", "com.android.dialer"]
+      },
+
+      "url_filtering": {
+        "enabled": true,
+        "default_action": "ALLOW",
+        "rules": [
+          {
+            "rule_id": "GMAIL001",
+            "type": "DOMAIN",
+            "value": "facebook.com",
+            "action": "BLOCK"
+          },
+          {
+            "rule_id": "GMAIL002",
+            "type": "DOMAIN",
+            "value": "instagram.com",
+            "action": "BLOCK"
+          }
+        ]
+      },
+
+      "youtube_filtering": {
+        "enabled": true,
+        "default_action": "BLOCK",
+
+        "allowlist": [
+          {
+            "type": "VIDEO_ID",
+            "value": "VIDEO_ID_001"
+          },
+          {
+            "type": "VIDEO_ID",
+            "value": "VIDEO_ID_002"
+          }
+        ],
+
+        "blocklist": [
+          {
+            "type": "VIDEO_ID",
+            "value": "VIDEO_ID_003"
+          }
+        ]
+      }
+    }
+  ],
+
+  "global_filtering": {
+    "social_media": {
+      "enabled": true,
+      "categories": {
+        "social_networking": "BLOCK",
+        "photo_sharing": "BLOCK",
+        "short_video": "BLOCK",
+        "video_sharing": "BLOCK",
+        "messaging": "ALLOW"
+      }
+    }
+  },
+
+  "enforcement": {
+    "accessibility_detection": true,
+    "network_filtering": true,
+    "external_browser_redirect": true,
+    "show_block_notification": true
+  },
+
+  "settings": {
+    "case_insensitive": true,
+    "normalize_urls": true,
+    "detect_short_urls": true,
+    "event_debounce_ms": 500
+  }
+}
